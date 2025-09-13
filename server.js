@@ -51,7 +51,7 @@ console.log(result);*/
 // episode 4
 
 const express =require('express')
-
+require('dotenv').config();
 const app = express();
 const db = require('./db');
 const bodyParser = require('body-parser');
@@ -144,7 +144,7 @@ const personRoutes = require('./routes/personRoutes');
 const menuItemRoutes=require('./routes/menuItemRoutes');
 app.use('/person', personRoutes)
 app.use('/menu', menuItemRoutes)
-
-app.listen(9000, ()=> {
+const PORT = process.env.PORT || 9000;
+app.listen(PORT, ()=> {
   console.log("they are listing")
 })
